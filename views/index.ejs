@@ -1,5 +1,10 @@
-<% layout('layout/page') -%>
-
+<% layout('./layout/page.ejs') %>
+<% if (user) { %>
+  <h1>Привет <%= user.username %></h1>
+<% } else { %>
+  <h1>Привет незалогиненный пользователь</h1>
+  <p>Войдите или зарегистрируйтесь через меню «Войти», чтобы просматривать страницы сайта.</p>
+<% } %>
 <h1><%= title %></h1>
-<p>Добро пожаловать в справочник по Linux-дистрибутивам <%= title %>.</p>
-<button type="button" class="btn btn-danger">Danger</button>
+<p>Welcome to <%= title %></p>
+<p>Счетчик: <%= counter %></p>
