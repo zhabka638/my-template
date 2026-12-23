@@ -1,122 +1,139 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
 :root {
-  --linux-bg-dark: #0a0e13;
-  --linux-bg-mid: #161b22;
-  --linux-green: #00ff41;
-  --linux-green-soft: rgba(0, 255, 65, 0.35);
-  --linux-text: #c9d1d9;
-  --linux-muted: #8b949e;
+  --term-bg: #0a0e13;
+  --term-surface: #0d1117;
+  --term-card: #161b22;
+  --term-text: #c9d1d9;
+  --term-soft: #8b949e;
+  --term-green: #00ff41;
+  --term-green-dim: rgba(0, 255, 65, 0.28);
+  --term-blue: #58a6ff;
 }
 
 body {
+  background: radial-gradient(circle at top, #10161f 0%, var(--term-bg) 55%, #06080b 100%);
+  color: var(--term-text);
   font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-size: 1rem;
-  line-height: 1.6;
-  background-color: var(--linux-bg-dark);
-  color: var(--linux-text);
+  line-height: 1.7;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Основная шапка сайта в стиле терминала */
+h1, h2, h3, h4, .navbar-brand, .display-title {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  letter-spacing: 0.02em;
+}
+
+.main-content {
+  flex: 1 0 auto;
+}
+
 .linux-navbar {
-  background: linear-gradient(90deg, var(--linux-bg-dark) 0%, var(--linux-bg-mid) 50%, var(--linux-bg-dark) 100%);
-  border-bottom: 2px solid var(--linux-green);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
+  background: rgba(10, 14, 19, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--term-green-dim);
 }
 
-/* Название проекта слева */
 .linux-brand {
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
-  color: var(--linux-green) !important;
+  color: var(--term-green) !important;
   text-shadow: 0 0 10px rgba(0, 255, 65, 0.45);
-  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.linux-brand:hover {
-  color: #7dffa0 !important;
-  transform: translateY(-1px);
+.linux-panel {
+  background: linear-gradient(180deg, rgba(22, 27, 34, 0.96) 0%, rgba(13, 17, 23, 0.98) 100%);
+  border: 1px solid var(--term-green-dim);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* Небольшой подзаголовок рядом с названием на широких экранах */
-.linux-motto {
-  font-style: italic;
+.linux-hero {
+  background:
+    linear-gradient(125deg, rgba(10, 14, 19, 0.94) 0%, rgba(22, 27, 34, 0.9) 55%, rgba(0, 255, 65, 0.12) 100%);
+  border: 1px solid rgba(0, 255, 65, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.green-rule {
+  width: 84px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--term-green), transparent);
+}
+
+.terminal-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(0, 255, 65, 0.4);
+  background: var(--term-surface);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.terminal-img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
+  padding: 1.5rem;
+}
+
+.terminal-fallback {
+  min-height: 320px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0, 255, 65, 0.04),
+    rgba(0, 255, 65, 0.04) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+
+.text-green {
+  color: var(--term-green) !important;
+}
+
+.text-soft {
+  color: var(--term-soft) !important;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #00ff41 0%, #00b32d 100%);
+  color: #05130a;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-green:hover {
+  background: linear-gradient(135deg, #52ff78 0%, #00cc34 100%);
+  color: #05130a;
+}
+
+.linux-footer {
+  background: rgba(10, 14, 19, 0.94);
+  border-top: 1px solid var(--term-green-dim);
+  color: var(--term-soft);
   font-size: 0.9rem;
-  color: var(--linux-muted);
-  border-left: 1px solid var(--linux-green-soft);
-  padding-left: 0.75rem;
-  margin-left: 0.25rem;
 }
 
-/* Ссылки навигации на дистрибутивы */
 .linux-navbar .nav-link {
-  position: relative;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--linux-text) !important;
-  padding: 0.5rem 0.95rem !important;
-  border-radius: 6px;
+  color: var(--term-text) !important;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .linux-navbar .nav-link:hover,
 .linux-navbar .nav-link:focus {
-  color: var(--linux-green) !important;
+  color: var(--term-green) !important;
   background-color: rgba(0, 255, 65, 0.1);
+  border-radius: 6px;
 }
 
-/* Тонкая зелёная линия снизу при наведении */
-.linux-navbar .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.95rem;
-  right: 0.95rem;
-  bottom: 0.25rem;
-  height: 1.5px;
-  background-color: var(--linux-green);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.22s ease;
+code {
+  background: var(--term-surface);
+  color: var(--term-green);
+  border: 1px solid var(--term-green-dim);
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
-.linux-navbar .nav-link:hover::after,
-.linux-navbar .nav-link:focus::after {
-  transform: scaleX(1);
-}
-
-/* Кнопка раскрытия меню на мобильных экранах */
-.linux-navbar .navbar-toggler {
-  border-color: var(--linux-green-soft);
-  padding: 0.35rem 0.6rem;
-}
-
-.linux-navbar .navbar-toggler:focus {
-  box-shadow: 0 0 0 0.2rem rgba(0, 255, 65, 0.2);
-}
-
-.linux-navbar .navbar-toggler-icon {
-  filter: invert(86%) sepia(60%) saturate(625%) hue-rotate(83deg) brightness(103%) contrast(104%);
-}
-
-/* Контейнер основного содержимого страницы */
-.linux-main {
-  padding-top: 1.75rem;
-  padding-bottom: 2.5rem;
-}
-
-.linux-portrait {
-  width: 340px;
-  height: 420px;
-  object-fit: contain;
-  object-position: center;
-  background: var(--linux-bg-mid);
-  border: 2px solid var(--linux-green-soft);
-  border-radius: 10px;
-  box-shadow: 0 0 24px rgba(0, 255, 65, 0.18);
-  display: block;
-  padding: 1rem;
+.form-control {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
 }

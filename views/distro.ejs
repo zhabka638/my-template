@@ -1,5 +1,111 @@
 <% layout('./layout/page.ejs') %>
+<%
+  var d = {};
+  var dTitle = title || (d.title) || 'Дистрибутив';
+  var titleLower = String(dTitle).toLowerCase();
 
-<h1><%= title %></h1>
-<img src="<%= picture %>" alt="<%= title %>" class="linux-portrait" />
-<h4>Несколько слов о нашем дистрибутиве: <%= desc %></h4>
+  var rawImg = picture || d.picture || d.avatar || '';
+  var imgSrc = '';
+  if (rawImg && typeof rawImg === 'string') {
+    var clean = rawImg.trim().replace(/\\/g, '/').replace(/^\.?\//, '');
+    if (clean.startsWith('http://') || clean.startsWith('https://')) {
+      imgSrc = clean;
+    } else if (clean.startsWith('public/')) {
+      imgSrc = '/' + clean.slice('public/'.length);
+    } else if (clean.startsWith('images/')) {
+      imgSrc = '/' + clean;
+    } else {
+      imgSrc = '/images/' + clean;
+    }
+  } else if (titleLower.includes('ubuntu')) {
+    imgSrc = '/images/ubuntu.svg';
+  } else if (titleLower.includes('arch')) {
+    imgSrc = '/images/arch.svg';
+  } else if (titleLower.includes('fedora')) {
+    imgSrc = '/images/fedora.svg';
+  }
+
+  var dbDesc = desc || d.desc || '';
+  var roleTitle = 'Дистрибутив Linux';
+  var usageNote = 'У каждого дистрибутива свой набор пакетов, менеджер обновлений и сообщество, которое определяет его развитие.';
+  var legacyNote = 'Дистрибутив собирает ядро Linux, системные утилиты и окружение рабочего стола в цельную готовую к работе систему.';
+
+  if (titleLower.includes('ubuntu')) {
+    roleTitle = 'Популярный выбор для начинающих и серверов';
+    usageNote = 'Ubuntu основана на Debian и делает ставку на простую установку, предсказуемые релизы и долгую поддержку LTS. Большое сообщество и обширные репозитории позволяют быстро найти решение почти для любой задачи — от офисной работы до развёртывания веб-сервера.';
+    legacyNote = 'В мире Linux Ubuntu стала одной из самых узнаваемых систем: её часто выбирают как первую установку и как основу для серверных и облачных решений.';
+  } else if (titleLower.includes('arch')) {
+    roleTitle = 'Минимализм, KISS и rolling release';
+    usageNote = 'Arch Linux устанавливается с минимального набора и следует принципу KISS. Пользователь сам собирает систему и выбирает компоненты, получая свежие пакеты из rolling-репозиториев и полный контроль над каждым уровнем.';
+    legacyNote = 'Arch ценят за гибкость и подробную документацию: Arch Wiki давно стала одним из лучших справочников по Linux, которым пользуются даже владельцы других дистрибутивов.';
+  } else if (titleLower.includes('fedora')) {
+    roleTitle = 'Полигон новых технологий';
+    usageNote = 'Fedora развивается при поддержке Red Hat и одной из первых получает современные решения — Wayland, PipeWire, новые версии systemd и ядра. Такой подход делает её площадкой, где проверяются технологии будущего Linux.';
+    legacyNote = 'Наработки Fedora нередко становятся основой для корпоративных решений Red Hat Enterprise Linux, а сама система остаётся ориентированной на актуальное открытое ПО.';
+  }
+%>
+
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <a href="/" class="btn btn-outline-success btn-sm">← Вернуться в справочник</a>
+    <span class="small text-soft">Дистрибутив: <code class="text-green"><%= dTitle %></code></span>
+  </div>
+
+  <div class="linux-panel p-4 p-md-5">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-md-5 col-lg-4">
+        <div class="terminal-frame">
+          <% if (imgSrc) { %>
+            <img
+              src="<%= imgSrc %>"
+              alt="<%= dTitle %>"
+              class="terminal-img"
+              onerror="this.style.display='none'; document.getElementById('fallback-d').classList.remove('d-none');"
+            />
+            <div id="fallback-d" class="terminal-fallback d-none p-4 flex-column justify-content-center align-items-center text-center">
+              <div class="fs-1 text-green mb-2">&gt;_</div>
+              <div class="fw-semibold text-light"><%= dTitle %></div>
+              <div class="small text-soft mt-1">Не удалось загрузить: <%= imgSrc %></div>
+            </div>
+          <% } else { %>
+            <div class="terminal-fallback p-4 d-flex flex-column justify-content-center align-items-center text-center">
+              <div class="fs-1 text-green mb-2">&gt;_</div>
+              <div class="fw-semibold text-light"><%= dTitle %></div>
+              <div class="small text-soft mt-1">Логотип в базе не прикреплён</div>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="mt-3 p-3 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,255,65,0.2);">
+          <div class="small text-green text-uppercase fw-semibold">Роль дистрибутива</div>
+          <div class="text-light fw-medium mt-1"><%= roleTitle %></div>
+        </div>
+      </div>
+
+      <div class="col-md-7 col-lg-8">
+        <div class="text-uppercase small text-green fw-semibold mb-1">Справочник дистрибутивов «Linux 2026»</div>
+        <h1 class="display-4 fw-bold mb-2"><%= dTitle %></h1>
+        <div class="green-rule mb-4"></div>
+
+        <% if (dbDesc) { %>
+          <div class="p-4 rounded-3 mb-4" style="background: rgba(0,255,65,0.06); border-left: 3px solid var(--term-green);">
+            <div class="small text-green text-uppercase fw-semibold mb-1">Запись из базы данных</div>
+            <p class="fs-5 text-light mb-0" style="white-space: pre-line;"><%= dbDesc %></p>
+          </div>
+        <% } %>
+
+        <h2 class="h3 fw-bold text-green mb-2">Особенности и подход</h2>
+        <p class="text-soft"><%= usageNote %></p>
+        <p class="text-soft">
+          В экосистеме Linux ни один дистрибутив не существует в вакууме: пакеты, обновления и документация связывают проекты между собой, а сообщество определяет, каким будет следующий релиз.
+        </p>
+
+        <h2 class="h3 fw-bold text-green mt-4 mb-2">След в истории Linux</h2>
+        <p class="text-soft"><%= legacyNote %></p>
+        <p class="text-soft mb-0">
+          Даже когда меняются версии ядра и окружений рабочего стола, у каждого дистрибутива остаётся узнаваемый характер — то, за что его выбирают пользователи.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

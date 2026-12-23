@@ -1,10 +1,64 @@
 <% layout('./layout/page.ejs') %>
-<% if (user) { %>
-  <h1>Привет <%= user.username %></h1>
-<% } else { %>
-  <h1>Привет незалогиненный пользователь</h1>
-  <p>Войдите или зарегистрируйтесь через меню «Войти», чтобы просматривать страницы сайта.</p>
-<% } %>
-<h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик: <%= counter %></p>
+<div class="container py-4 py-md-5">
+  <section class="linux-hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="text-uppercase small text-green fw-semibold mb-2">Open source и свобода выбора</div>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <h1 class="display-4 fw-bold mb-3">Добро пожаловать в терминал, <%= user.username %></h1>
+          <p class="lead text-soft mb-0">
+            Перед вами — справочник по популярным дистрибутивам Linux. Каждый из них хранит свой характер, подход к пакетам и собственную философию, а верхнее меню ведёт напрямую к странице нужного дистрибутива.
+          </p>
+        <% } else { %>
+          <h1 class="display-4 fw-bold mb-3">Привет, гость терминала</h1>
+          <p class="lead text-soft mb-3">
+            Войдите или создайте учётную запись через кнопку «Войти», чтобы работать со справочником под своим именем и открыть полные страницы дистрибутивов.
+          </p>
+          <a href="/logreg" class="btn btn-green px-4 py-2">Войти в систему</a>
+        <% } %>
+      </div>
+      <div class="col-lg-4">
+        <div class="linux-panel p-4">
+          <div class="small text-green text-uppercase fw-semibold mb-2">Статус сессии</div>
+          <div class="fs-4 fw-bold mb-2"><%= title %></div>
+          <div class="small text-soft mb-1">
+            Просмотров за сессию: <strong class="text-light"><%= typeof counter !== 'undefined' && counter !== undefined ? counter : 0 %></strong>
+          </div>
+          <div class="small text-soft">
+            Пользователь: <strong class="text-green"><%= (typeof user !== 'undefined' && user) ? user.username : 'Гость без учётной записи' %></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-6">
+      <div class="linux-panel p-4 p-md-5 h-100">
+        <div class="text-uppercase small text-green fw-semibold mb-1">Мир Linux</div>
+        <h2 class="h2 fw-bold mb-2">Один ядро — сотни систем</h2>
+        <div class="green-rule mb-3"></div>
+        <p class="text-soft">
+          Linux — это семейство операционных систем на базе ядра Linux. Оно используется повсюду: от смартфонов и персональных компьютеров до серверов и суперкомпьютеров. Дистрибутив собирает ядро, системные утилиты, окружение рабочего стола и менеджер пакетов в единую систему.
+        </p>
+        <p class="text-soft mb-0">
+          Переходя по названиям в верхнем меню, вы открываете страницу каждого дистрибутива: его происхождение, подход к обновлениям и особенности, которые делают его узнаваемым среди остальных.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="linux-panel p-4 p-md-5 h-100">
+        <div class="text-uppercase small text-green fw-semibold mb-1">Доступ к системе</div>
+        <h2 class="h2 fw-bold mb-2">Как работает вход и учёт</h2>
+        <div class="green-rule mb-3"></div>
+        <p class="text-soft">
+          Регистрация и вход объединены на странице «Войти»: при первом входе с новым именем система создаёт учётную запись и защищает пароль криптографическим хешем с индивидуальной солью, а идентификатор пользователя закрепляется за сессией.
+        </p>
+        <p class="text-soft mb-0">
+          Если имя уже есть в базе, система сверяет введённый пароль и при ошибке остаётся на форме входа с понятным предупреждением.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,24 +1,38 @@
 <% layout('./layout/page.ejs') %>
-<div class="container mt-4">
-  <h1>Регистрация и вход</h1>
-  <p>Введите имя пользователя и пароль, если такого пользователя нет, то он будет создан.</p>
-  <form class="form-horizontal" action="/logreg" method="post">
-    <div class="mb-3 row">
-      <label class="col-sm-2 col-form-label">Имя</label>
-      <div class="col-sm-5">
-        <input class="form-control" type="text" placeholder="Введите имя" name="username" />
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="linux-panel p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div class="text-uppercase small text-green fw-semibold mb-1">Вход в систему</div>
+          <h1 class="h2 fw-bold mb-2">Регистрация и вход</h1>
+          <p class="text-soft small mb-0">
+            Введите имя и пароль. Если такого имени ещё нет в базе — учётная запись будет создана автоматически.
+          </p>
+        </div>
+
+        <form action="/logreg" method="post">
+          <div class="mb-3">
+            <label for="username" class="form-label text-light fw-medium">Имя</label>
+            <input id="username" class="form-control form-control-lg bg-dark text-light border-secondary" type="text" placeholder="Введите имя" name="username" required />
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label text-light fw-medium">Пароль</label>
+            <input id="password" class="form-control form-control-lg bg-dark text-light border-secondary" type="password" placeholder="Введите пароль" name="password" required />
+          </div>
+
+          <div class="d-grid">
+            <button class="btn btn-green btn-lg" type="submit">Войти</button>
+          </div>
+
+          <% if (error) { %>
+            <div class="alert alert-danger mt-3 mb-0" role="alert">
+              <%= error %>
+            </div>
+          <% } %>
+        </form>
       </div>
     </div>
-    <div class="mb-3 row">
-      <label class="col-sm-2 col-form-label">Пароль</label>
-      <div class="col-sm-5">
-        <input class="form-control" type="password" placeholder="Введите пароль" name="password" />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-sm-5 offset-sm-2">
-        <input class="btn btn-primary" type="submit" value="Войти" />
-      </div>
-    </div>
-  </form>
+  </div>
 </div>
