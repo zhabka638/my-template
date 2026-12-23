@@ -1,8 +1,122 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --linux-bg-dark: #0a0e13;
+  --linux-bg-mid: #161b22;
+  --linux-green: #00ff41;
+  --linux-green-soft: rgba(0, 255, 65, 0.35);
+  --linux-text: #c9d1d9;
+  --linux-muted: #8b949e;
 }
 
-a {
-  color: #00B7FF;
+body {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--linux-bg-dark);
+  color: var(--linux-text);
+  min-height: 100vh;
+}
+
+/* Основная шапка сайта в стиле терминала */
+.linux-navbar {
+  background: linear-gradient(90deg, var(--linux-bg-dark) 0%, var(--linux-bg-mid) 50%, var(--linux-bg-dark) 100%);
+  border-bottom: 2px solid var(--linux-green);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+/* Название проекта слева */
+.linux-brand {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: var(--linux-green) !important;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.45);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.linux-brand:hover {
+  color: #7dffa0 !important;
+  transform: translateY(-1px);
+}
+
+/* Небольшой подзаголовок рядом с названием на широких экранах */
+.linux-motto {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--linux-muted);
+  border-left: 1px solid var(--linux-green-soft);
+  padding-left: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+/* Ссылки навигации на дистрибутивы */
+.linux-navbar .nav-link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--linux-text) !important;
+  padding: 0.5rem 0.95rem !important;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.linux-navbar .nav-link:hover,
+.linux-navbar .nav-link:focus {
+  color: var(--linux-green) !important;
+  background-color: rgba(0, 255, 65, 0.1);
+}
+
+/* Тонкая зелёная линия снизу при наведении */
+.linux-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: 0.25rem;
+  height: 1.5px;
+  background-color: var(--linux-green);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.linux-navbar .nav-link:hover::after,
+.linux-navbar .nav-link:focus::after {
+  transform: scaleX(1);
+}
+
+/* Кнопка раскрытия меню на мобильных экранах */
+.linux-navbar .navbar-toggler {
+  border-color: var(--linux-green-soft);
+  padding: 0.35rem 0.6rem;
+}
+
+.linux-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 255, 65, 0.2);
+}
+
+.linux-navbar .navbar-toggler-icon {
+  filter: invert(86%) sepia(60%) saturate(625%) hue-rotate(83deg) brightness(103%) contrast(104%);
+}
+
+/* Контейнер основного содержимого страницы */
+.linux-main {
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.linux-portrait {
+  width: 340px;
+  height: 420px;
+  object-fit: contain;
+  object-position: center;
+  background: var(--linux-bg-mid);
+  border: 2px solid var(--linux-green-soft);
+  border-radius: 10px;
+  box-shadow: 0 0 24px rgba(0, 255, 65, 0.18);
+  display: block;
+  padding: 1rem;
 }
