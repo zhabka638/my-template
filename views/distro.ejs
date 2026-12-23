@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- Заголовок вкладки берём из переменной title -->
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <!-- Название дистрибутива и его логотип -->
+    <h1><%= title %></h1>
+    <img src="<%= picture %>" alt="<%= title %>" style="max-width: 320px; border-radius: 8px;" />
+    <!-- Краткое описание дистрибутива -->
+    <h4>Несколько слов о нашем дистрибутиве: <%= desc %></h4>
+  </body>
+</html>
