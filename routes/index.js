@@ -39,4 +39,19 @@ router.post('/logreg', async function(req, res, next) {
   return res.render('logreg', { title: 'Вход', error: 'Пароль не верный' });
 });
 
+/* POST logout. */
+router.post('/logout', function(req, res, next) {
+  if (req.session) {
+    req.session.user_id = null;
+    req.session.destroy(function(err) {
+      if (err) {
+        return next(err);
+      }
+      return res.redirect('/');
+    });
+  } else {
+    return res.redirect('/');
+  }
+});
+
 module.exports = router;
