@@ -2,17 +2,17 @@
 <div class="container mt-4">
   <h1>Регистрация и вход</h1>
   <p>Введите имя пользователя и пароль, если такого пользователя нет, то он будет создан.</p>
-  <form class="form-horizontal">
+  <form class="form-horizontal" action="/logreg" method="post">
     <div class="mb-3 row">
       <label class="col-sm-2 col-form-label">Имя</label>
       <div class="col-sm-5">
-        <input class="form-control" type="text" placeholder="Введите имя" />
+        <input class="form-control" type="text" placeholder="Введите имя" name="username" />
       </div>
     </div>
     <div class="mb-3 row">
       <label class="col-sm-2 col-form-label">Пароль</label>
       <div class="col-sm-5">
-        <input class="form-control" type="password" placeholder="Введите пароль" />
+        <input class="form-control" type="password" placeholder="Введите пароль" name="password" />
       </div>
     </div>
     <div class="row">
