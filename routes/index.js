@@ -3,7 +3,7 @@ var router = express.Router();
 
 // Главная страница
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Linux 2026' });
+  res.cookie('greeting', 'Hi!!!').render('index', { title: 'Linux 2026' });
 });
 
 // Страница Ubuntu
