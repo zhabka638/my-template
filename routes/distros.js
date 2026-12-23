@@ -1,3 +1,4 @@
+var checkAuth = require('../middlewares/checkAuth.js');
 var express = require('express');
 var router = express.Router();
 var Distro = require('../models/distro').Distro;
@@ -8,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 /* Страница дистрибутива */
-router.get('/:nick', async function(req, res, next) {
+router.get('/:nick', checkAuth, async function(req, res, next) {
   try {
     var distros = await Distro.find({ nick: req.params.nick });
     console.log(distros);

@@ -10,7 +10,11 @@ router.get('/', function(req, res, next) {
 
 /* GET login/registration page. */
 router.get('/logreg', function(req, res, next) {
-  res.render('logreg', { title: 'Вход', error: null });
+  res.render('logreg', {
+    title: 'Вход',
+    error: null,
+    authRequired: Boolean(req.query && req.query.authRequired)
+  });
 });
 
 /* POST login/registration page. */
@@ -19,7 +23,7 @@ router.post('/logreg', async function(req, res, next) {
   var password = req.body.password || '';
 
   if (!username || !password) {
-    return res.render('logreg', { title: 'Вход', error: 'Введите имя пользователя и пароль' });
+    return res.render('logreg', { title: 'Вход', error: 'Введите имя пользователя и пароль', authRequired: false });
   }
 
   var users = await User.find({ username: username });
@@ -36,7 +40,7 @@ router.post('/logreg', async function(req, res, next) {
     return res.redirect('/');
   }
 
-  return res.render('logreg', { title: 'Вход', error: 'Пароль не верный' });
+  return res.render('logreg', { title: 'Вход', error: 'Пароль не верный', authRequired: false });
 });
 
 /* POST logout. */
