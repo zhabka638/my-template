@@ -1,32 +1,29 @@
-// const { MongoClient } = require('mongodb');
-// or as an es module:
-// import { MongoClient } from 'mongodb'
+const { MongoClient } = require('mongodb');
 
 var data = require("./data.js").data;
-console.log(data);
 
-// // Connection URL
-// const url = 'mongodb://localhost:27017';
-// const client = new MongoClient(url);
+// Адрес подключения к локальному серверу MongoDB
+const url = 'mongodb://localhost:27017';
+const client = new MongoClient(url);
 
-// // Database Name
-// const dbName = 'linux2026';
+// Название базы данных проекта Linux 2026
+const dbName = 'linux2026';
 
-// async function main() {
-//   // Use connect method to connect to the server
-//   await client.connect();
-//   console.log('Connected successfully to server');
-//   const db = client.db(dbName);
-//   const collection = db.collection('documents');
+async function main() {
+  await client.connect();
+  console.log('Connected successfully to server');
 
-//   // the following code examples can be pasted here...
-//   const insertResult = await collection.insertMany([{ a: 1 }, { a: 2 }, { a: 3 }]);
-//   console.log('Inserted documents =>', insertResult);
+  const db = client.db(dbName);
+  const collection = db.collection('distros');
 
-//   return 'done.';
-// }
+  // Засеиваем коллекцию данными из data.js
+  const insertResult = await collection.insertMany(data);
+  console.log('Inserted documents =>', insertResult);
 
-// main()
-//   .then(console.log)
-//   .catch(console.error)
-//   .finally(() => client.close());
+  return 'done.';
+}
+
+main()
+  .then(console.log)
+  .catch(console.error)
+  .finally(() => client.close());
