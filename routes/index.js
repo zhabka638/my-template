@@ -7,4 +7,10 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Linux 2026', counter: req.session.counter });
 });
 
+
+/* GET login/registration page. */
+router.get('/logreg', function(req, res, next) {
+  res.render('logreg', { title: 'Вход' });
+});
+
 module.exports = router;
